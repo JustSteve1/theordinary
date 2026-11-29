@@ -195,7 +195,7 @@ One screen driven by a state machine. The voice session panel and the Stop butto
 | `preparing` | 1–2: window chosen, answer key built | Visual cue that the session is live (CI-3 idea, adopted). "Getting ready…" | Target under 3 s by pre-building overnight (D8). After 8 s, add "Still getting ready, nearly there." Never show anything about what was captured. |
 | `intro` | 0: consent and two quick questions | Agent captions. Large Yes / No buttons as a fallback to voice | Voice-only, no separate screen (D1) |
 | `agent_speaking` | 3 | Caption of the prompt | e.g. "Tell me about yesterday: what you did, who you saw, the highs and lows." (D4) |
-| `listening` | 3 | Listening visual, "I'm listening", "I've finished" button | No reactions, no "right" or "good" (CI-4, agent lane). Don't show a live transcript of their words |
+| `listening` | 3 | Listening visual, "I'm listening", a countdown from 3:00, "I've finished" button | The clock starts when listening starts. No reactions, no "right" or "good" (CI-4, agent lane). Don't show a live transcript of their words |
 | `saving` | 4–6: extract, score, log | "Saving your check-in…" | Usually a few seconds |
 | `stopped` | aborted by person | Returns to S-10 with a toast: "Check-in ended. Nothing was saved." | |
 | `paused_distress` | aborted by agent | "Let's leave it there for today. Nothing's been saved." Kind tone; button: Back to home | No score. If they ask about their health, point to their GP |

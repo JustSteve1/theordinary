@@ -119,6 +119,8 @@ No passkeys. No ORM. Queries are tagged-template SQL.
 
 ```
 app/                         Next routes and API handlers
+UX/                          Static screen templates. React copies live in src/ux and take only text and handlers
+src/ux/                      Presentational screens. No scoring, warehouse, or database calls
 src/features/                Account, check-in, chat, onboarding, integrations, settings, demo
 src/journey/                 Route-level screens composed from features
 src/platform/                Session, members, db, scoring, integrations, warehouse, experiments
