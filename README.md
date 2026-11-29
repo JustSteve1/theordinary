@@ -119,6 +119,8 @@ No passkeys. No ORM. Queries are tagged-template SQL.
 
 ```
 app/                         Next routes and API handlers
+UX/                          Static screen templates. React copies live in src/ux and take only text and handlers
+src/ux/                      Presentational screens. No scoring, warehouse, or database calls
 src/features/                Account, check-in, chat, onboarding, integrations, settings, demo
 src/journey/                 Route-level screens composed from features
 src/platform/                Session, members, db, scoring, integrations, warehouse, experiments
@@ -252,7 +254,7 @@ One flow: evening check-in with a mood tap, morning pipelines to London, a healt
 
 The Python session contract is `python3 -m unittest test_log_session.py` from `skills/episodic-recall`.
 
-`pnpm audit --audit-level=high` ignores one advisory by id in `package.json` (`pnpm.auditConfig.ignoreGhsas`): `braces` ≤3.0.3 (GHSA-vfj7-8cjw-p6xm) is pulled in by `eslint-config-next` at lint time only and no patched release exists. Remove the ignore when `eslint-config-next` stops depending on it.
+`pnpm audit --audit-level=high` ignores one advisory by id in `package.json` (`pnpm.auditConfig.ignoreGhsas`): `braces` ≤3.0.3 (GHSA-vfj7-8cjw-p6xm) is pulled in by `eslint-config-next` at lint time only and no patched release exists. Remove the ignore when `eslint-config-next` stops depending on it. `zod` is overridden to `>=4.6.6` because `@vercel/oidc` pulls `zod@4.1.11`, which is below the fix for GHSA-mrhx-c7xc-m3w5.
 
 ## License
 

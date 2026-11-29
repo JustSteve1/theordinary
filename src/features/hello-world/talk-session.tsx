@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import type { FinishResult, ProbePrompt, ProbeReply, TalkPayload } from "@/src/features/hello-world/talk-payload";
+import { LiveCheckin } from "@/src/ux/live-checkin";
 import { copy } from "@/src/platform/recall/copy";
 import {
   handlingMatch,
@@ -187,6 +188,7 @@ export function TalkSession({
     setCue(null);
     setElapsed(0);
     holdingRef.current = true;
+    // The three-minute clock starts here, the moment listening starts.
     startedAt.current = performance.now();
 
     const rec = recognition();
@@ -268,6 +270,31 @@ export function TalkSession({
     const id = window.setInterval(() => tickRef.current(), 200);
     return () => window.clearInterval(id);
   }, [holding]);
+
+  function abandon() {
+    if (saving.current) {
+      return;
+    }
+    holdingRef.current = false;
+    setHolding(false);
+    const rec = recRef.current;
+    recRef.current = null;
+    try {
+      rec?.abort();
+    } catch {
+      /* Already stopped. */
+    }
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    narrativeRef.current = "";
+    turnsRef.current = [];
+    interim.current = "";
+    cueRef.current = null;
+    replacementRef.current = null;
+    setCue(null);
+    setElapsed(0);
+    setStatus(null);
+  }
 
   async function stop() {
     if (!holdingRef.current || saving.current) {
@@ -383,6 +410,7 @@ export function TalkSession({
   }
 
   const label = holding ? talkButtonLabel(elapsed) : "Tap to talk";
+  const showLive = holding || status === "Saving";
 
   if (probes?.length) {
     const ready = probes.every((probe) => choices[probe.id]);
@@ -442,6 +470,25 @@ export function TalkSession({
           </p>
         ) : null}
       </div>
+    );
+  }
+
+  if (showLive) {
+    const savingNow = status === "Saving";
+    return (
+      <LiveCheckin
+        title={savingNow ? "Saving" : "I'm listening"}
+        subtitle={savingNow ? copy.saving : "Take your time."}
+        caption={cue?.text ?? copy.opening}
+        recLabel={savingNow ? "Saving" : "Listening"}
+        clock={savingNow ? undefined : label}
+        primaryLabel="I've finished"
+        onPrimary={() => void stop()}
+        secondaryLabel="Stop check-in"
+        onSecondary={abandon}
+        note="If you stop now, nothing is saved."
+        busy={savingNow}
+      />
     );
   }
 
